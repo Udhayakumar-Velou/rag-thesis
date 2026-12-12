@@ -212,6 +212,29 @@ experiment_failures.csv
 
 ---
 
+# Scaled Single-GPU Benchmark (Google Colab L4)
+
+To scale evaluation beyond small local development subsets to **25,183 indexed BEIR documents** (full `5,183` SciFact + `10,000` NQ + `10,000` HotpotQA with 100% gold and two-hop coverage) and **4,500 evaluated query runs** (`100` queries/dataset × `45` factorial configurations), the repository includes an automated Google Colab L4 pipeline under `experiments/colab/`:
+
+```bash
+# 1. Build deterministic query-first BEIR bundle (seed=42, written under gitignored data/datasets/)
+python3 experiments/colab/prepare_dataset_bundle.py
+
+# 2. Provision Colab L4, run Phase 1 (CUDA E5-base-v2 + FAISS/BM25/RRF) & Phase 2 (vLLM BF16 Qwen2.5-7B + RAGAS v0.2), download results, and auto-stop VM
+bash experiments/colab/launch_colab.sh
+
+# 3. Regenerate all 6 publication-grade 300-DPI IEEE figures into results/graphs_colab/
+python3 results/generate_figures_colab.py
+```
+
+Scaled outputs are stored separately so the original local logs remain untouched:
+- `results/logs/experiment_results_colab.csv` (14-column schema matching `experiment_results.csv`)
+- `results/logs/experiment_stats_colab.csv` (SDs, median/P95 latency, chunk counts, abstention rates, timing)
+- `results/logs/per_query_colab.jsonl.gz` (all `4,500` query-level records for paired significance testing)
+- `results/graphs_colab/` (300-DPI PNG and vector PDF IEEE figures)
+
+---
+
 # Technologies Used
 
 - Python
