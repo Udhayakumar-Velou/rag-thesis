@@ -223,7 +223,10 @@ python3 experiments/colab/prepare_dataset_bundle.py
 # 2. Provision Colab L4, run Phase 1 (CUDA E5-base-v2 + FAISS/BM25/RRF) & Phase 2 (vLLM BF16 Qwen2.5-7B + RAGAS v0.2), download results, and auto-stop VM
 bash experiments/colab/launch_colab.sh
 
-# 3. Regenerate all 6 publication-grade 300-DPI IEEE figures into results/graphs_colab/
+# 3. (Optional) Run targeted B1/B2 ablations on Colab L4 (Weighted RRF alpha-sweep, Top-k, bm25s latency, and Llama-3.1-8B cross-judge audit)
+python3 experiments/colab/run_colab_ablations.py --data-dir /content/work/beir_colab --phase all
+
+# 4. Regenerate all 8 publication-grade 300-DPI IEEE figures into results/graphs_colab/
 python3 results/generate_figures_colab.py
 ```
 
@@ -231,7 +234,8 @@ Scaled outputs are stored separately so the original local logs remain untouched
 - `results/logs/experiment_results_colab.csv` (14-column schema matching `experiment_results.csv`)
 - `results/logs/experiment_stats_colab.csv` (SDs, median/P95 latency, chunk counts, abstention rates, timing)
 - `results/logs/per_query_colab.jsonl.gz` (all `4,500` query-level records for paired significance testing)
-- `results/graphs_colab/` (300-DPI PNG and vector PDF IEEE figures)
+- `results/logs/ablation_weighted_rrf.csv`, `ablation_topk.csv`, `ablation_bm25s_latency.csv`, `ablation_cross_judge.csv` (B1/B2 ablation outputs)
+- `results/graphs_colab/` (8 publication-grade 300-DPI PNG and vector PDF IEEE figures)
 
 ---
 
